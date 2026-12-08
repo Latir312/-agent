@@ -1,0 +1,52 @@
+# 量化选股 Agent 复现 — 可调参数
+# 口径：训练 2024.6-2025.5，回测 2025.6-2025.8，每月月初调仓一次。
+# 长线 = 月频持有 Top20（分散）；短线 = 月频调仓 Top10（更集中）。
+# 两者调仓频率相同，区别只在集中度（持仓数），这一点在 README 中写明，
+# 不假装短线是日频/周频交易。
+
+data:
+  source: auto            # auto | tushare | baostock ; auto = 有 TUSHARE_TOKEN 用 Tushare，否则 Baostock
+  universe_date: "2025-06-03"   # 成分股快照日：2025-06-02 为端午假期无交易
+  # （Tushare daily 在 20250602 返回 0 行，2026-11-10 实测），改用 6 月第一个交易日 06-03
+  start: "2024-05-01"     # 拉数起始（含 60 日动量回看期）
+  end: "2025-08-29"
+  train_start: "2024-06-01"
+  train_end: "2025-05-31"
+  backtest_start: "2025-06-01"
+  backtest_end: "2025-08-29"
+  cache_dir: "data/cache"
+
+factors:
+  mom20_window: 20
+  mom60_window: 60
+  vol20_window: 20
+  mom120_window: 120
+  vol60_window: 60
+  turnover20_window: 20
+  amihud_window: 20
+  maxret20_window: 20
+  bias20_window: 20
+  rsi14_window: 14
+  # 因子缺失处理：每只股票在调仓日若任一核心因子缺失则该月不参与打分（不填补、不补数）
+
+model:
+  n_estimators: 300
+  max_depth: 6
+  min_samples_leaf: 20
+  random_state: 42
+  # 时间顺序切分：训练样本按时间排序，前 80% 训练、后 20% 验证（不打乱）
+
+portfolio:
+  long_topn: 20
+  short_topn: 10
+  max_weight: 0.10        # 单只权重上限 10%
+  risk_aversion: 5.0      # 均值-方差目标 mu'w - lambda/2 * w'Σw 中的 lambda
+  min_history_days: 40    # 协方差估计至少需要的历史日数
+
+backtest:
+  cost_rate_one_way: 0.0015   # 单边交易成本 0.15%（假设，非实测佣金+印花税拆分）
+  risk_free_annual: 0.0       # 夏普计算用无风险利率（假设为 0，并写明）
+
+llm:
+  mode: rule                  # rule | openai_compatible
+  # openai_compatible 时从环境变量读 OPENAI_API_KEY / OPENAI_BASE_URL / LLM_MODEL，不硬编码

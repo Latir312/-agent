@@ -1,0 +1,23 @@
+# Agent v2 配置（真 Agent 完整版；数值口径仍以 config.yaml 为准）
+# LLM key 只从环境变量读：OPENAI_API_KEY / OPENAI_BASE_URL / LLM_MODEL，不硬编码。
+
+llm:
+  temperature: 0.0        # 决策要稳定可复现，温度 0
+  max_steps: 12           # 每轮 ReAct 循环的工具调用上限（防死循环；v1 的 20 写了没用，v2 真执行）
+  max_replans: 2          # 工具失败后 LLM 重规划次数（保留 v1 语义，v2 由循环内重试覆盖）
+  timeout_s: 180          # 单次 LLM 调用超时（秒；2026-11-30 全量实测：60 秒不够长 prompt 在 efunds 网关上返回，decide 全超时回退，改 180 再跑）
+  retries: 1              # 单次调用失败重试次数
+
+decision:
+  risk_aversion_min: 3.0  # LLM 可调的风险厌恶系数下限
+  risk_aversion_max: 8.0  # LLM 可调的风险厌恶系数上限
+
+experiments:
+  max_experiments: 2      # 每轮运行 LLM 最多提 2 个实验（硬预算，代码里数）
+  adoption_delta: 0.02    # 采用阈值：固定切分与滚动向前都要比基线好 > 0.02 才采用
+  wf_folds: 3             # 滚动向前验证折数：训练期最后 3 个调仓月
+
+backtest:
+  max_backtests: 2        # 最终阶段最多调 2 次 run_backtest（首轮 + 最多一轮调整后重跑）
+
+output_dir: "outputs_agent_v2"  # v2 输出目录，不覆盖旧版 outputs / outputs_agent / outputs_agent_filled

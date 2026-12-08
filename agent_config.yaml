@@ -1,0 +1,15 @@
+# 真 Agent 版配置（LLM 侧参数；数值口径仍以 config.yaml 为准）
+# LLM key 只从环境变量读：OPENAI_API_KEY / OPENAI_BASE_URL / LLM_MODEL，不硬编码。
+
+llm:
+  temperature: 0.0        # 决策要稳定可复现，温度 0
+  max_steps: 20           # 单次运行的工具调用上限（防死循环）
+  max_replans: 2          # 工具失败后 LLM 重规划次数
+  timeout_s: 60           # 单次 LLM 调用超时（秒）
+  retries: 1              # 单次调用失败重试次数
+
+decision:
+  risk_aversion_min: 3.0  # LLM 可调的风险厌恶系数下限
+  risk_aversion_max: 8.0  # LLM 可调的风险厌恶系数上限
+
+output_dir: "outputs_agent"  # Agent 版输出目录，不覆盖旧版 outputs/

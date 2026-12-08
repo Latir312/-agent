@@ -1,0 +1,135 @@
+{
+  "RF-3（基线，生产实际同款）": {
+    "pearson": -0.020658127156674592,
+    "mean_monthly_spearman_ic": -0.010603027341781708,
+    "rmse": 0.12417250801874714,
+    "n_valid": 947,
+    "n_valid_months": 2,
+    "corr_se": 0.032495633692564134
+  },
+  "LGBM-reg-3": {
+    "pearson": -0.0713668380792763,
+    "mean_monthly_spearman_ic": -0.07917252957712695,
+    "rmse": 0.13187107693197422,
+    "n_valid": 947,
+    "n_valid_months": 2,
+    "corr_se": 0.032495633692564134
+  },
+  "HistGBR-3": {
+    "pearson": -0.028360753429053236,
+    "mean_monthly_spearman_ic": -0.009188567233014356,
+    "rmse": 0.13260779839190487,
+    "n_valid": 947,
+    "n_valid_months": 2,
+    "corr_se": 0.032495633692564134
+  },
+  "Ridge-3（线性）": {
+    "pearson": -0.1150998309916699,
+    "mean_monthly_spearman_ic": -0.1961985869740462,
+    "rmse": 0.12103806076158051,
+    "n_valid": 947,
+    "n_valid_months": 2,
+    "corr_se": 0.032495633692564134
+  },
+  "RF-3-shallow（浅树，防过拟合）": {
+    "pearson": -0.025421649567914484,
+    "mean_monthly_spearman_ic": -0.058118488774860165,
+    "rmse": 0.12167330423300546,
+    "n_valid": 947,
+    "n_valid_months": 2,
+    "corr_se": 0.032495633692564134
+  },
+  "RF-ext（加 6 个价量因子）": {
+    "pearson": 0.10983370929075792,
+    "mean_monthly_spearman_ic": 0.010449904828384614,
+    "rmse": 0.12059899894902194,
+    "n_valid": 567,
+    "n_valid_months": 2,
+    "corr_se": 0.0419960525565808
+  },
+  "LGBM-reg-ext（加 6 个价量因子）": {
+    "pearson": -0.030426209641247478,
+    "mean_monthly_spearman_ic": -0.029950658924341855,
+    "rmse": 0.1309446574350173,
+    "n_valid": 567,
+    "n_valid_months": 2,
+    "corr_se": 0.0419960525565808
+  },
+  "LGBM-clf-ext（涨跌分类+加因子）": {
+    "pearson": 0.09190618405437231,
+    "mean_monthly_spearman_ic": 0.13221608588378433,
+    "rmse": null,
+    "n_valid": 567,
+    "n_valid_months": 2,
+    "corr_se": 0.0419960525565808,
+    "auc": 0.5822052456079232
+  },
+  "RF-rank-ext（目标=截面排名）": {
+    "pearson": 0.14654943814676405,
+    "mean_monthly_spearman_ic": 0.10807257073468024,
+    "rmse": null,
+    "n_valid": 567,
+    "n_valid_months": 2,
+    "corr_se": 0.0419960525565808
+  },
+  "LGBM-rel-ext（目标=相对收益）": {
+    "pearson": -0.011295779678887714,
+    "mean_monthly_spearman_ic": 0.023572176645808417,
+    "rmse": null,
+    "n_valid": 567,
+    "n_valid_months": 2,
+    "corr_se": 0.0419960525565808
+  },
+  "WF-RF-3": {
+    "mean_spearman_ic": -0.044827758565434785,
+    "mean_pearson": -0.023733624114098448,
+    "n_months": 6,
+    "monthly_pearson": [
+      -0.113,
+      -0.001,
+      0.016,
+      -0.052,
+      0.069,
+      -0.061
+    ],
+    "positive_months": 2
+  },
+  "WF-LGBM-3": {
+    "mean_spearman_ic": -0.038233695632964776,
+    "mean_pearson": -0.025873387926417624,
+    "n_months": 6,
+    "monthly_pearson": [
+      -0.068,
+      0.027,
+      -0.098,
+      0.027,
+      0.067,
+      -0.109
+    ],
+    "positive_months": 3
+  },
+  "WF-RF-ext": {
+    "mean_spearman_ic": -0.12285720097339378,
+    "mean_pearson": -0.009455265168878901,
+    "n_months": 4,
+    "monthly_pearson": [
+      -0.21,
+      -0.058,
+      0.144,
+      0.087
+    ],
+    "positive_months": 2
+  },
+  "WF-LGBM-ext": {
+    "mean_spearman_ic": -0.06511686572559759,
+    "mean_pearson": -0.036363712196868625,
+    "n_months": 4,
+    "monthly_pearson": [
+      -0.086,
+      0.084,
+      -0.046,
+      -0.098
+    ],
+    "positive_months": 1
+  }
+}

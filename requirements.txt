@@ -1,0 +1,15 @@
+# 实际安装版本（2026-11-10，见 install.log 的 pip freeze 输出）
+pandas==2.1.4
+numpy==1.26.4
+scipy==1.11.4
+matplotlib==3.6.3
+scikit-learn==1.9.1
+baostock==0.9.4
+tushare==1.4.29
+pyyaml==6.0.3
+six==1.17.0
+pyarrow==15.0.0  # 2026-11-11 补装：快照缓存需 to_parquet；pyarrow≥20 要求 numpy≥2.0，与钉住的 numpy 1.26.4 冲突，故用 15.0.0
+# akshare==1.20.37 已装在 venv 中但不列为必需：它与 pandas==2.1.4 有版本冲突警告，
+# 且实测东方财富行情接口在本机 IP 被临时限流，未作为 fallback 采用。
+redis==8.2.0  # 2026-12-02 新增：会话热存储（HybridSessionStore）
+psycopg[binary]==3.3.9  # 2026-12-02 新增：会话持久化 PGSQL（HybridSessionStore）
